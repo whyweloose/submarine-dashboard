@@ -44,7 +44,7 @@ function timeAgo(timestamp) {
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem("submarine-theme", theme);
-  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111318" : "#f2f6fc";
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#101114" : "#f5f5f7";
   const icon = theme === "dark" ? "sun" : "moon";
   $("#themeToggle").innerHTML = `<i data-lucide="${icon}" aria-hidden="true"></i>`;
   window.dispatchEvent(new CustomEvent("submarine-themechange", { detail: { theme } }));
@@ -53,7 +53,7 @@ function setTheme(theme) {
 
 function initialiseTheme() {
   const saved = localStorage.getItem("submarine-theme");
-  setTheme(saved || "dark");
+  setTheme(saved === "dark" ? "dark" : "light");
 }
 
 function setConnectionState(kind, label) {
